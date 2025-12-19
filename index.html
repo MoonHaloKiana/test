@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>游戏玩家论坛 - 首页</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- 导航栏 -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <span class="brand-icon">🎮</span>
+                <span class="brand-text">游戏玩家论坛</span>
+            </div>
+            <div class="nav-menu">
+                <a href="index.html" class="nav-link active">首页</a>
+                <a href="#categories" class="nav-link">分类</a>
+                <a href="#hot" class="nav-link">热门</a>
+                <a href="#latest" class="nav-link">最新</a>
+            </div>
+            <div class="nav-actions" id="navActions">
+                <a href="login.html" class="btn-secondary">登录</a>
+                <a href="register.html" class="btn-primary">注册</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 英雄区域 -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1 class="hero-title">欢迎来到游戏玩家论坛</h1>
+            <p class="hero-subtitle">分享攻略 · 交流心得 · 结识玩家</p>
+            <div class="hero-actions">
+                <a href="new-post.html" class="btn-hero-primary">立即发帖</a>
+                <a href="#posts" class="btn-hero-secondary">浏览内容</a>
+            </div>
+        </div>
+        <div class="hero-stats">
+            <div class="stat-item">
+                <div class="stat-number">10K+</div>
+                <div class="stat-label">活跃用户</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">50K+</div>
+                <div class="stat-label">精彩帖子</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">100+</div>
+                <div class="stat-label">游戏专区</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 搜索区域 -->
+    <section class="search-section">
+        <div class="container">
+            <div class="search-box">
+                <input type="text" id="searchInput" placeholder="搜索游戏、攻略、帖子..." class="search-input">
+                <button onclick="performSearch()" class="search-btn">
+                    <span>🔍</span>
+                    搜索
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- 添加游戏官网链接区域 -->
+    <section class="game-sites-section">
+        <div class="container">
+            <h2 class="section-title">热门游戏官网</h2>
+            <div class="game-sites-grid">
+                <a href="https://www.leagueoflegends.com/" target="_blank" class="game-site-card">
+                    <div class="game-site-icon">🎯</div>
+                    <h3>英雄联盟</h3>
+                    <p>League of Legends</p>
+                </a>
+                <a href="https://www.minecraft.net/" target="_blank" class="game-site-card">
+                    <div class="game-site-icon">🧱</div>
+                    <h3>我的世界</h3>
+                    <p>Minecraft</p>
+                </a>
+                <a href="https://www.ea.com/apex-legends" target="_blank" class="game-site-card">
+                    <div class="game-site-icon">⚡</div>
+                    <h3>Apex英雄</h3>
+                    <p>Apex Legends</p>
+                </a>
+                <a href="https://www.callofduty.com/" target="_blank" class="game-site-card">
+                    <div class="game-site-icon">🎖️</div>
+                    <h3>使命召唤</h3>
+                    <p>Call of Duty</p>
+                </a>
+                <a href="https://www.genshin.hoyoverse.com/" target="_blank" class="game-site-card">
+                    <div class="game-site-icon">⚔️</div>
+                    <h3>原神</h3>
+                    <p>Genshin Impact</p>
+                </a>
+                <a href="https://www.valorant.com/" target="_blank" class="game-site-card">
+                    <div class="game-site-icon">🔫</div>
+                    <h3>无畏契约</h3>
+                    <p>Valorant</p>
+                </a>
+                <a href="https://www.rocketleague.com/" target="_blank" class="game-site-card">
+                    <div class="game-site-icon">🚗</div>
+                    <h3>火箭联盟</h3>
+                    <p>Rocket League</p>
+                </a>
+                <a href="https://store.steampowered.com/" target="_blank" class="game-site-card">
+                    <div class="game-site-icon">🎮</div>
+                    <h3>Steam平台</h3>
+                    <p>Steam Store</p>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 分类标签 -->
+    <section class="categories-section" id="categories">
+        <div class="container">
+            <h2 class="section-title">热门分类</h2>
+            <div class="categories-grid">
+                <div class="category-card" onclick="filterByCategory('游戏攻略')">
+                    <span class="category-icon">📖</span>
+                    <h3>游戏攻略</h3>
+                    <p>专业攻略分享</p>
+                </div>
+                <div class="category-card" onclick="filterByCategory('讨论交流')">
+                    <span class="category-icon">💬</span>
+                    <h3>讨论交流</h3>
+                    <p>畅所欲言</p>
+                </div>
+                <div class="category-card" onclick="filterByCategory('游戏资讯')">
+                    <span class="category-icon">📰</span>
+                    <h3>游戏资讯</h3>
+                    <p>最新动态</p>
+                </div>
+                <div class="category-card" onclick="filterByCategory('求助问答')">
+                    <span class="category-icon">❓</span>
+                    <h3>求助问答</h3>
+                    <p>互帮互助</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 帖子列表 -->
+    <section class="posts-section" id="posts">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">最新帖子</h2>
+                <a href="new-post.html" class="btn-primary">发布新帖</a>
+            </div>
+            <div id="postsContainer" class="posts-grid">
+                <!-- 帖子将通过JavaScript动态加载 -->
+            </div>
+        </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>关于我们</h4>
+                    <p>游戏玩家论坛致力于打造最专业的游戏社区</p>
+                </div>
+                <div class="footer-section">
+                    <h4>快速链接</h4>
+                    <a href="#">使用条款</a>
+                    <a href="#">隐私政策</a>
+                    <a href="#">联系我们</a>
+                </div>
+                <div class="footer-section">
+                    <h4>关注我们</h4>
+                    <div class="social-links">
+                        <a href="#">微博</a>
+                        <a href="#">微信</a>
+                        <a href="#">QQ群</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 游戏玩家论坛. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 搜索结果模态框 -->
+    <div id="searchModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>搜索结果</h2>
+                <span class="close" onclick="closeModal('searchModal')">&times;</span>
+            </div>
+            <div id="searchResults" class="modal-body"></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

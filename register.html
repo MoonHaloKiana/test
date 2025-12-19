@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>注册 - 游戏玩家论坛</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- 导航栏 -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <a href="index.html" style="text-decoration: none; color: inherit; display: flex; align-items: center; gap: 0.5rem;">
+                    <span class="brand-icon">🎮</span>
+                    <span class="brand-text">游戏玩家论坛</span>
+                </a>
+            </div>
+            <div class="nav-actions">
+                <a href="index.html" class="btn-secondary">返回首页</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 注册表单 -->
+    <div class="auth-container">
+        <div class="auth-box">
+            <div class="auth-header">
+                <h1>加入我们</h1>
+                <p>创建账号开始您的游戏之旅</p>
+            </div>
+            <form id="registerForm" class="auth-form" onsubmit="handleRegister(event)">
+                <div class="form-group">
+                    <label for="registerUsername">用户名</label>
+                    <input 
+                        type="text" 
+                        id="registerUsername" 
+                        name="username"
+                        placeholder="请输入用户名" 
+                        required
+                        minlength="3"
+                    >
+                </div>
+                <div class="form-group">
+                    <label for="registerEmail">邮箱</label>
+                    <input 
+                        type="email" 
+                        id="registerEmail" 
+                        name="email"
+                        placeholder="请输入邮箱地址" 
+                        required
+                    >
+                </div>
+                <div class="form-group">
+                    <label for="registerPassword">密码</label>
+                    <input 
+                        type="password" 
+                        id="registerPassword" 
+                        name="password"
+                        placeholder="请输入密码（至少6位）" 
+                        required
+                        minlength="6"
+                    >
+                </div>
+                <div class="form-group">
+                    <label for="registerConfirmPassword">确认密码</label>
+                    <input 
+                        type="password" 
+                        id="registerConfirmPassword" 
+                        name="confirmPassword"
+                        placeholder="请再次输入密码" 
+                        required
+                        minlength="6"
+                    >
+                </div>
+                <div class="form-options">
+                    <label class="checkbox-label">
+                        <input type="checkbox" required>
+                        <span>我同意<a href="#" class="link">服务条款</a>和<a href="#" class="link">隐私政策</a></span>
+                    </label>
+                </div>
+                <button type="submit" class="btn-submit">注册</button>
+            </form>
+            <div class="auth-footer">
+                <p>已有账号？ <a href="login.html" class="link">立即登录</a></p>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

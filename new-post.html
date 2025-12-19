@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>发布新帖 - 游戏玩家论坛</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- 导航栏 -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <a href="index.html" style="text-decoration: none; color: inherit; display: flex; align-items: center; gap: 0.5rem;">
+                    <span class="brand-icon">🎮</span>
+                    <span class="brand-text">游戏玩家论坛</span>
+                </a>
+            </div>
+            <div class="nav-actions" id="navActions">
+                <a href="index.html" class="btn-secondary">返回首页</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 发帖表单 -->
+    <div class="post-container">
+        <div class="post-box">
+            <div class="post-header">
+                <h1>发布新帖</h1>
+                <p>分享您的游戏攻略和心得</p>
+            </div>
+            <form id="newPostForm" class="post-form" onsubmit="handleNewPost(event)">
+                <div class="form-group">
+                    <label for="postTitle">帖子标题</label>
+                    <input 
+                        type="text" 
+                        id="postTitle" 
+                        name="title"
+                        placeholder="请输入帖子标题" 
+                        required
+                        maxlength="100"
+                    >
+                </div>
+                <div class="form-group">
+                    <label for="postCategory">选择分类</label>
+                    <select id="postCategory" name="category" required>
+                        <option value="">请选择分类</option>
+                        <option value="guide">游戏攻略</option>
+                        <option value="discussion">讨论交流</option>
+                        <option value="news">游戏资讯</option>
+                        <option value="help">求助问答</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="postContent">帖子内容</label>
+                    <textarea 
+                        id="postContent" 
+                        name="content"
+                        placeholder="请输入帖子内容..." 
+                        required
+                        rows="12"
+                    ></textarea>
+                </div>
+                <div class="form-actions">
+                    <button type="button" onclick="window.location.href='index.html'" class="btn-secondary">取消</button>
+                    <button type="submit" class="btn-submit">发布帖子</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        // 检查登录状态
+        window.addEventListener('DOMContentLoaded', function() {
+            const currentUser = JSON.parse(localStorage.getItem('currentUser'));
+            if (!currentUser) {
+                alert('请先登录后再发帖！');
+                window.location.href = 'login.html';
+            } else {
+                updateNavForLoggedIn(currentUser);
+            }
+        });
+
+        function updateNavForLoggedIn(user) {
+            const navActions = document.getElementById('navActions');
+            navActions.innerHTML = `
+                <span style="color: #e5e7eb; margin-right: 1rem;">欢迎, ${user.username}</span>
+                <button class="btn-secondary" onclick="logout()">退出</button>
+            `;
+        }
+    </script>
+</body>
+</html>
